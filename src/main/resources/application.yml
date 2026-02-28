@@ -3,3 +3,13 @@ spring:
     name: blogs
   profiles:
     include: features
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+

@@ -18,7 +18,7 @@ import jakarta.annotation.Generated;
  * Item
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-02-28T13:58:29.574542+05:30[Asia/Kolkata]", comments = "Generator version: 7.4.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-02-28T15:07:40.322446+05:30[Asia/Kolkata]", comments = "Generator version: 7.4.0")
 public class Item {
 
   private String id;
