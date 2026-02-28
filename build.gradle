@@ -1,0 +1,84 @@
+import org.openapitools.generator.gradle.plugin.tasks.GenerateTask
+
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.0.3'
+	id 'io.spring.dependency-management' version '1.1.7'
+	id 'org.openapi.generator' version '7.4.0'
+}
+
+group = 'com.techmonks'
+version = '0.0.1-SNAPSHOT'
+description = 'Demo project for Spring Boot'
+
+java {
+	toolchain {
+		//languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+sourceSets {
+	main {
+		java {
+			srcDirs += "$buildDir/generated/src/main/java"
+		}
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+ext {
+	set('springModulithVersion', "1.3.1")
+}
+
+dependencyManagement {
+	imports {
+		mavenBom "org.springframework.modulith:spring-modulith-bom:${springModulithVersion}"
+	}
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'io.swagger.core.v3:swagger-annotations:2.2.20'
+	implementation 'org.openapitools:jackson-databind-nullable:0.2.6'
+	implementation 'org.springframework.modulith:spring-modulith-starter-core'
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'org.springframework.modulith:spring-modulith-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
+def openApiDir = file("$rootDir/src/main/resources/openapi")
+if (openApiDir.exists()) {
+	def codeGenTasks = []
+	openApiDir.listFiles().each { specFile ->
+		if (specFile.name.endsWith("-api.yaml")) {
+			def domain = specFile.name.replace('-api.yaml', '')
+			def taskName = "openApiGenerate${domain.capitalize()}"
+			
+			def generateTask = tasks.register(taskName, GenerateTask) {
+				generatorName = "spring"
+				inputSpec = specFile.absolutePath
+				outputDir = "$buildDir/generated"
+				apiPackage = "com.techmonks.blogs.${domain}.api"
+				modelPackage = "com.techmonks.blogs.${domain}.model"
+				configOptions = [
+					interfaceOnly: "true",
+					useSpringBoot3: "true",
+					useTags: "true"
+				]
+			}
+			codeGenTasks.add(generateTask)
+		}
+	}
+	compileJava.dependsOn codeGenTasks
+}

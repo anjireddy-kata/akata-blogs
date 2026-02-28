@@ -1,0 +1,175 @@
+openapi: 3.0.3
+info:
+  title: Orders API
+  description: Orders management API including Shopping Cart and Wishlist
+  version: 1.0.0
+servers:
+  - url: /api
+paths:
+  /users/{userId}/cart/items:
+    get:
+      tags:
+        - ShoppingCart
+      summary: Get user's shopping cart items
+      operationId: getCartItems
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Item'
+    post:
+      tags:
+        - ShoppingCart
+      summary: Add item to shopping cart
+      operationId: addItemToCart
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Item'
+      responses:
+        '201':
+          description: Item added
+          
+  /users/{userId}/cart/items/{itemId}:
+    delete:
+      tags:
+        - ShoppingCart
+      summary: Remove item from shopping cart
+      operationId: removeItemFromCart
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Item removed
+          
+  /users/{userId}/wishlist/items:
+    get:
+      tags:
+        - Wishlist
+      summary: Get user's wishlist items
+      operationId: getWishlistItems
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Item'
+        '422':
+          description: Feature not available
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+    post:
+      tags:
+        - Wishlist
+      summary: Add item to wishlist
+      operationId: addItemToWishlist
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Item'
+      responses:
+        '201':
+          description: Item added
+        '422':
+          description: Feature not available
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+          
+  /users/{userId}/wishlist/items/{itemId}:
+    delete:
+      tags:
+        - Wishlist
+      summary: Remove item from wishlist
+      operationId: removeItemFromWishlist
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Item removed
+        '422':
+          description: Feature not available
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+
+components:
+  schemas:
+    Item:
+      type: object
+      required:
+        - id
+        - name
+        - quantity
+        - price
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        quantity:
+          type: integer
+          format: int32
+        price:
+          type: number
+          format: double

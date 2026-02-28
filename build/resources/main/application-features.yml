@@ -1,0 +1,14 @@
+features:
+  flags:
+    NEW_UI:
+      description: "Enable the new user interface"
+      enabled: false
+    BETA_FEATURES:
+      description: "Enable beta features for power users"
+      enabled: true
+    EXPERIMENTAL_API:
+      description: "Turn on experimental REST APIs"
+      enabled: false
+    WISHLIST_FEATURE:
+      description: "Enable the wishlist feature for users"
+      enabled: false

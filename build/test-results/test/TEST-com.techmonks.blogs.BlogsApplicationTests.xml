@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.techmonks.blogs.BlogsApplicationTests" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-02-28T08:28:30.334Z" hostname="Mac.lan" time="0.808">
+  <properties/>
+  <testcase name="contextLoads()" classname="com.techmonks.blogs.BlogsApplicationTests" time="0.27"/>
+  <system-out><![CDATA[13:58:30.382 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.techmonks.blogs.BlogsApplicationTests]: BlogsApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+13:58:30.413 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.techmonks.blogs.BlogsApplication for test class com.techmonks.blogs.BlogsApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.3)
+
+2026-02-28T13:58:30.529+05:30  INFO 6207 --- [blogs] [    Test worker] c.techmonks.blogs.BlogsApplicationTests  : Starting BlogsApplicationTests using Java 25.0.2 with PID 6207 (started by anjireddykata in /Users/anjireddykata/Documents/projects/blogs/blogs)
+2026-02-28T13:58:30.530+05:30  INFO 6207 --- [blogs] [    Test worker] c.techmonks.blogs.BlogsApplicationTests  : The following 1 profile is active: "features"
+2026-02-28T13:58:30.864+05:30  INFO 6207 --- [blogs] [    Test worker] o.s.s.config.TaskSchedulerRouter         : No TaskScheduler/ScheduledExecutorService bean found for scheduled processing
+2026-02-28T13:58:30.869+05:30  INFO 6207 --- [blogs] [    Test worker] c.techmonks.blogs.BlogsApplicationTests  : Started BlogsApplicationTests in 0.413 seconds (process running for 0.832)
+]]></system-out>
+  <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/anjireddykata/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.17.8/f09415827a71be7ed621c7bd02550678f28bc81c/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>
